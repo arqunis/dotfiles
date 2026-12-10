@@ -1,9 +1,6 @@
 -- Set the leader key to a space.
 vim.g.mapleader = " "
 
----- Use Unicode by default.
-vim.cmd.language("en_US.UTF-8")
-
 ---- Syntax highlighting
 vim.cmd.syntax("on")
 
