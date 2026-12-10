@@ -119,6 +119,9 @@ end
 -- Utilise builtin autocompletion
 vim.keymap.set("i", "<tab>", InsertTabWrapper, { expr = true })
 
+-- Show the completion menu even with one match, and never pre-select it.
+vim.opt.completeopt = { "menuone", "noselect" }
+
 -- Split vertically using <c-w>n
 vim.keymap.set("n", "<c-w>n", "<c-w>s")
 vim.keymap.set("n", "<c-w><c-n>", "<c-w>s")
