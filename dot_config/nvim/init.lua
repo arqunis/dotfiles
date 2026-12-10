@@ -98,12 +98,17 @@ vim.keymap.set("n", "Q", "<Nop>")
 vim.keymap.set("n", "K", "<Nop>")
 
 function InsertTabWrapper()
-    local col = vim.fn.col(".") - 1
-
-    if col == 0 or vim.regex([[\k]]):match_str(vim.fn.getline("."):sub(col, col)) == nil then
-        return "<tab>"
-    else
+    if vim.fn.pumvisible() == 1 then
         return "<c-n>"
+    end
+
+    local col = vim.api.nvim_win_get_cursor(0)[2]
+    local before = vim.api.nvim_get_current_line():sub(1, col)
+
+    if before:match("[%w_]$") then
+        return "<c-n>"
+    else
+        return "<tab>"
     end
 end
 
