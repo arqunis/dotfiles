@@ -69,6 +69,11 @@ vim.opt.incsearch = true
 vim.opt.showmatch = true
 vim.opt.hlsearch = true
 
+-- Search is case-insensitive, unless the pattern contains an upper case
+-- letter.
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+
 -- Clear the highlighting
 vim.keymap.set("n", "\\", ":noh<cr>")
 
