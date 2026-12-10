@@ -83,10 +83,15 @@ vim.opt.signcolumn = "yes"
 
 ---- Autocommands
 
--- Strip trailing whitespace on save
+-- Strip trailing whitespace on save, except in Markdown, where two trailing
+-- spaces mean a line break. lockmarks keeps the cursor and jumplist intact.
 vim.api.nvim_create_autocmd("BufWritePre", {
-    pattern = "*",
-    command = "%s/\\s\\+$//e",
+    callback = function(ev)
+        if vim.bo[ev.buf].filetype == "markdown" then
+            return
+        end
+        vim.cmd("lockmarks %s/\\s\\+$//e")
+    end,
 })
 
 ---- Keybindings
