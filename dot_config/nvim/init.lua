@@ -106,7 +106,8 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 -- Disable Ex mode
 vim.keymap.set("n", "Q", "<Nop>")
 
--- Disable :find-manpage keybind
+-- Disable :find-manpage. When adding an LSP server, drop this mapping and
+-- bind K to vim.lsp.buf.hover instead.
 vim.keymap.set("n", "K", "<Nop>")
 
 function InsertTabWrapper()
