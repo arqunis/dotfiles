@@ -29,12 +29,10 @@ vim.pack.add({
 ---- Theme.
 vim.opt.background = "dark"
 
-if vim.fn.has("termguicolors") then
-    vim.opt.termguicolors = true
+vim.opt.termguicolors = true
 
-    vim.cmd.colorscheme("dracula")
-    vim.g.lightline = { colorscheme = "dracula" }
-end
+vim.cmd.colorscheme("dracula")
+vim.g.lightline = { colorscheme = "dracula" }
 
 ---- Tree
 require("nvim-tree").setup()
