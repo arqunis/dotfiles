@@ -64,6 +64,9 @@ vim.opt.softtabstop = -1
 -- Remove autoindents and newlines when backspacing.
 vim.opt.backspace = { "indent", "eol", "start" }
 
+-- Keep the undo history across editing sessions.
+vim.opt.undofile = true
+
 -- Highlight text when searching
 vim.opt.incsearch = true
 vim.opt.showmatch = true
