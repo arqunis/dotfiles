@@ -75,8 +75,7 @@ vim.keymap.set("n", "\\", ":noh<cr>")
 -- Allow resizing windows with the mouse
 vim.opt.mouse = "a"
 
--- Limit the amount of lines in the command line.
-vim.opt.cmdheight = 2
+vim.opt.cmdheight = 1
 
 vim.opt.shortmess:append("c")
 vim.opt.signcolumn = "yes"
