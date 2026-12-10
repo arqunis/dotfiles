@@ -11,7 +11,7 @@ vim.opt.number = true
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
----- Plugins (via vim-plug)
+---- Plugins (via the builtin package manager)
 vim.pack.add({
     "https://github.com/sheerun/vim-polyglot",
 
